@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>长寿性格测试 | 测测你的长寿密码</title>
+    <!-- 引入Bootstrap样式，适配移动端 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* 小红书风格样式 */
+        body {
+            background-color: #fff0f5; /* 浅粉色背景，贴合小红书风格 */
+            font-family: "Microsoft YaHei", sans-serif;
+            padding: 20px 0;
+        }
+        .test-container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.08);
+        }
+        .question-card {
+            display: none; /* 默认隐藏所有题目 */
+            margin-bottom: 20px;
+        }
+        .question-card.active {
+            display: block; /* 显示当前题目 */
+        }
+        .question-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        .option-btn {
+            width: 100%;
+            margin: 8px 0;
+            padding: 12px 15px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            background: white;
+            transition: all 0.2s;
+            text-align: left;
+        }
+        .option-btn:hover {
+            background: #f8f9fa;
+            border-color: #ff6b6b;
+            color: #ff6b6b;
+        }
+        .result-card {
+            display: none;
+            text-align: center;
+            padding: 20px 0;
+        }
+        .result-title {
+            font-size: 26px;
+            font-weight: bold;
+            color: #e67e22;
+            margin-bottom: 20px;
+        }
+        .result-desc {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        .share-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        .tips {
+            font-size: 14px;
+            color: #999;
+            margin-top: 15px;
+        }
+        .progress {
+            height: 8px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            background: #eee;
+        }
+        .progress-bar {
+            background: #ff6b6b;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h2 class="text-center mb-4" style="color: #ff6b6b;">✨ 长寿性格测试 ✨</h2>
+        
+        <!-- 答题进度条 -->
+        <div class="progress">
+            <div class="progress-bar" id="progressBar" style="width: 9%;" role="progressbar"></div>
+        </div>
+        
+        <!-- 题目1（A类题：1、4、6、9、11、12） -->
+        <div class="question-card active" id="q1">
+            <div class="question-title">1. 准备永远不怠惰</div>
+            <button class="option-btn" onclick="nextQuestion(1, 'A', 1)">1. 非常符合</button>
+            <button class="option-btn" onclick="nextQuestion(1, 'A', 2)">2. 某种程度符合</button>
+            <button class="option-btn" onclick="nextQuestion(1, 'A', 3)">3. 两者皆非</button>
+            <button class="option-btn" onclick="nextQuestion(1, 'A', 4)">4. 不太符合</button>
+            <button class="option-btn" onclick="nextQuestion(1, 'A', 5)">5. 非常不符合</button>
+        </div>
+
+        <!-- 题目2（C类题：2、5、8、10） -->
+        <div class="question-card" id="q2">
+            <div class="question-title">2. 东西拿出来后会放着不收拾</div>
+            <button class="option-btn" onclick="nextQuestion(2, 'C', 1)">1. 非常符合</button>
+            <button class="option-btn" onclick="nextQuestion(2, 'C', 2)">2. 某种程度符合</button>
+            <button class="option-btn" onclick="nextQuestion(2, 'C', 3)">3. 两者皆非</button>
+            <button class="option-btn" onclick="nextQuestion(2, 'C', 4)">4. 不太符合</button>
+            <button class="option-btn" onclick="nextQuestion(2, 'C', 5)">5. 非常不符合</button>
+        </div>
+
+        <!-- 题目3（A类题） -->
+        <div class="question-card" id="q3">
+            <div class="question-title">3. 想到冷的东西会真的感觉冷</div>
+            <button class="option-btn" onclick="nextQuestion(3, 'A', 1)">1. 非常符合</button>
+            <button class="option-btn" onclick="nextQuestion(3, 'A', 2)">2. 某种程度符合</button>
+            <button class="option-btn" onclick="nextQuestion(3, 'A', 3)">3. 两者皆非</button>
+            <button class="option-btn" onclick="nextQuestion(3, 'A', 4)">4. 不太符合</button>
+            <button class="option-btn" onclick="nextQuestion(3, 'A', 5)">5. 非常不符合</button>
+        </div>
+
+        <!-- 题目4（A类题） -->
+        <div class="question-card" id="q4">
+            <div class="question-title">4. 喜欢制订详细的计划</div>
+            <button class="option-btn" onclick="nextQuestion(4, 'A', 1)">1. 非常符合</button>
+            <button class="option-btn" onclick="nextQuestion(4, 'A', 2)">2. 某种程度符合</button>
+            <button class="option-btn" onclick="nextQuestion(4, 'A', 3)">3. 两者皆非</button>
+            <button class="option-btn" onclick="nextQuestion(4, 'A', 4)">4. 不太符合</button>
+            <button class="option-btn" onclick="nextQuestion(4, 'A', 5)">5. 非常不符合</button>
+        </div>
+
+        <!-- 题目5（C类题） -->
+        <div class="question-card" id="q5">
+            <div class="question-title">5. 所有的东西都很紊乱</div>
+            <button class="option-btn" onclick="nextQuestion(5, 'C', 1)">1. 非常符合</button>
+            <button class="option-btn" onclick="nextQuestion(5, 'C', 2)">2. 某种程度符合</button>
+            <button class="option-btn" onclick="nextQuestion(5, 'C', 3)">3. 两者皆非</button>
+            <button class="option-btn" onclick="nextQuestion(5, 'C', 4)">4. 不太符合</button>
+            <button class="option-btn" onclick="nextQuestion(5, 'C', 5)">5. 非常不符合</button>
+        </div>
+
+        <!-- 题目6（A类题） -->
+        <div class="question-card" id="q6">
+            <div class="question-title">6. 讨厌的事情会先做完</div>
+            <button class="option-btn" onclick="nextQuestion(6, 'A', 1)">1. 非常符合</button>
+            <button class="option-btn" onclick="nextQuestion(6, 'A', 2)">2. 某种程度符合</button>
+            <button class="option-btn" onclick="nextQuestion(6, 'A', 3)">3. 两者皆非</button>
+            <button class="option-btn" onclick="nextQuestion(6, 'A', 4)">4. 不太符合</button>
+            <button class="option-btn" onclick="nextQuestion(6, 'A', 5)">5. 非常不符合</button>
+        </div>
+
+        <!-- 题目7（A类题） -->
+        <div class="question-card" id="q7">
+            <div class="question-title">7. 偶尔也有不得不说谎的时候</div>
+            <button class="option-btn" onclick="nextQuestion(7, 'A', 1)">1. 非常符合</button>
+            <button class="option-btn" onclick="nextQuestion(7, 'A', 2)">2. 某种程度符合</button>
+            <button class="option-btn" onclick="nextQuestion(7, 'A', 3)">3. 两者皆非</button>
+            <button class="option-btn" onclick="nextQuestion(7, 'A', 4)">4. 不太符合</button>
+            <button class="option-btn" onclick="nextQuestion(7, 'A', 5)">5. 非常不符合</button>
+        </div>
+
+        <!-- 题目8（C类题） -->
+        <div class="question-card" id="q8">
+            <div class="question-title">8. 经常忘记把东西归回原位</div>
+            <button class="option-btn" onclick="nextQuestion(8, 'C', 1)">1. 非常符合</button>
+            <button class="option-btn" onclick="nextQuestion(8, 'C', 2)">2. 某种程度符合</button>
+            <button class="option-btn" onclick="nextQuestion(8, 'C', 3)">3. 两者皆非</button>
+            <button class="option-btn" onclick="nextQuestion(8, 'C', 4)">4. 不太符合</button>
+            <button class="option-btn" onclick="nextQuestion(8, 'C', 5)">5. 非常不符合</button>
+        </div>
+
+        <!-- 题目9（A类题） -->
+        <div class="question-card" id="q9">
+            <div class="question-title">9. 喜欢有秩序</div>
+            <button class="option-btn" onclick="nextQuestion(9, 'A', 1)">1. 非常符合</button>
+            <button class="option-btn" onclick="nextQuestion(9, 'A', 2)">2. 某种程度符合</button>
+            <button class="option-btn" onclick="nextQuestion(9, 'A', 3)">3. 两者皆非</button>
+            <button class="option-btn" onclick="nextQuestion(9, 'A', 4)">4. 不太符合</button>
+            <button class="option-btn" onclick="nextQuestion(9, 'A', 5)">5. 非常不符合</button>
+        </div>
+
+        <!-- 题目10（C类题） -->
+        <div class="question-card" id="q10">
+            <div class="question-title">10. 对非做不可的事情会偷懒</div>
+            <button class="option-btn" onclick="nextQuestion(10, 'C', 1)">1. 非常符合</button>
+            <button class="option-btn" onclick="nextQuestion(10, 'C', 2)">2. 某种程度符合</button>
+            <button class="option-btn" onclick="nextQuestion(10, 'C', 3)">3. 两者皆非</button>
+            <button class="option-btn" onclick="nextQuestion(10, 'C', 4)">4. 不太符合</button>
+            <button class="option-btn" onclick="nextQuestion(10, 'C', 5)">5. 非常不符合</button>
+        </div>
+
+        <!-- 题目11（A类题） -->
+        <div class="question-card" id="q11">
+            <div class="question-title">11. 会遵守约定与时间</div>
+            <button class="option-btn" onclick="nextQuestion(11, 'A', 1)">1. 非常符合</button>
+            <button class="option-btn" onclick="nextQuestion(11, 'A', 2)">2. 某种程度符合</button>
+            <button class="option-btn" onclick="nextQuestion(11, 'A', 3)">3. 两者皆非</button>
+            <button class="option-btn" onclick="nextQuestion(11, 'A', 4)">4. 不太符合</button>
+            <button class="option-btn" onclick="nextQuestion(11, 'A', 5)">5. 非常不符合</button>
+        </div>
+
+        <!-- 题目12（A类题） -->
+        <div class="question-card" id="q12">
+            <div class="question-title">12. 会很坚持要达成目标</div>
+            <button class="option-btn" onclick="nextQuestion(12, 'A', 1)">1. 非常符合</button>
+            <button class="option-btn" onclick="nextQuestion(12, 'A', 2)">2. 某种程度符合</button>
+            <button class="option-btn" onclick="nextQuestion(12, 'A', 3)">3. 两者皆非</button>
+            <button class="option-btn" onclick="nextQuestion(12, 'A', 4)">4. 不太符合</button>
+            <button class="option-btn" onclick="nextQuestion(12, 'A', 5)">5. 非常不符合</button>
+        </div>
+
+        <!-- 结果页 -->
+        <div class="result-card" id="result">
+            <div class="result-title" id="resultTitle"></div>
+            <div class="result-desc" id="resultDesc"></div>
+            <button class="share-btn" onclick="copyLink()">📋 复制测试链接</button>
+            <p class="tips">注：此测试为整体倾向参考，寿命还与遗传、环境等多种因素相关～</p>
+        </div>
+    </div>
+
+    <!-- 引入Bootstrap脚本 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 初始化分数变量
+        let scoreA = 0; // A类题总分（1、4、6、9、11、12题）
+        let scoreC = 0; // C类题总分（2、5、8、10题）
+        let currentQuestion = 1; // 当前题号
+
+        // 跳转到下一题 + 累加分数
+        function nextQuestion(questionNum, type, score) {
+            // 累加对应类型的分数
+            if (type === 'A') {
+                scoreA += score;
+            } else if (type === 'C') {
+                scoreC += score;
+            }
+
+            // 更新进度条
+            currentQuestion = questionNum + 1;
+            const progress = (currentQuestion - 1) / 12 * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+
+            // 隐藏当前题目，显示下一题
+            document.getElementById(`q${questionNum}`).classList.remove('active');
+            if (questionNum < 12) {
+                document.getElementById(`q${questionNum + 1}`).classList.add('active');
+            } else {
+                // 所有题目答完，计算最终得分并显示结果
+                calculateResult();
+            }
+        }
+
+        // 计算最终得分并匹配结果
+        function calculateResult() {
+            const scoreB = 36 - scoreA; // 总分B = 36 - 总分A
+            const finalScore = scoreB + scoreC; // 最终得分 = B + C
+            const resultTitle = document.getElementById('resultTitle');
+            const resultDesc = document.getElementById('resultDesc');
+            
+            // 显示结果页
+            document.getElementById('result').style.display = 'block';
+
+            // 根据最终得分匹配结果
+            if (finalScore >= 37 && finalScore <= 50) {
+                resultTitle.innerText = "🌟 容易长寿的性格";
+                resultDesc.innerText = "恭喜你！你的性格属于统计上更容易长寿的类型～你做事有规划、守规矩、有毅力，这种自律且有秩序的状态，是健康长寿的加分项。继续保持当下的生活节奏，同时兼顾放松，长寿会离你更近哦！";
+            } else if (finalScore >= 25 && finalScore <= 36) {
+                resultTitle.innerText = "🌿 平均水准性格";
+                resultDesc.innerText = "你的性格处于平均水准，既有自律的一面，也有随性的时刻～想要提升长寿潜力，可以试着在生活中多一点秩序感，比如规律作息、坚持小目标，同时减少不必要的偷懒和拖延，平衡好自律与放松就很棒啦！";
+            } else if (finalScore >= 10 && finalScore <= 24) {
+                resultTitle.innerText = "⚠️ 妨碍长寿的性格";
+                resultDesc.innerText = "你的性格在统计上属于稍妨碍长寿的类型，主要体现在生活缺乏秩序、容易偷懒拖延～不过别担心！这只是性格倾向参考，你可以从小事开始调整：比如随手收拾东西、制定简单的每日计划、遵守自己的小约定，慢慢养成自律的习惯，健康状态会越来越好～";
+            } else {
+                resultTitle.innerText = "📝 测试结果参考";
+                resultDesc.innerText = "你的答题分数超出常规范围，建议重新答题哦～";
+            }
+        }
+
+        // 复制测试链接到剪贴板
+        function copyLink() {
+            const link = window.location.href;
+            navigator.clipboard.writeText(link).then(() => {
+                alert('测试链接复制成功！可以分享到小红书啦～');
+            }).catch(() => {
+                alert('复制失败，请手动复制页面地址栏的链接～');
+            });
+        }
+    </script>
+</body>
+</html>
